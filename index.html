@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas! 🎄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Christmas Lights */
+        .lights-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+        }
+
+        .light {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-top: 20px;
+            box-shadow: 0 0 20px currentColor;
+            animation: twinkle 1.5s infinite alternate;
+        }
+
+        .light:nth-child(1) { background: #ff0000; animation-delay: 0s; }
+        .light:nth-child(2) { background: #00ff00; animation-delay: 0.2s; }
+        .light:nth-child(3) { background: #0000ff; animation-delay: 0.4s; }
+        .light:nth-child(4) { background: #ffff00; animation-delay: 0.6s; }
+        .light:nth-child(5) { background: #ff00ff; animation-delay: 0.8s; }
+        .light:nth-child(6) { background: #00ffff; animation-delay: 1s; }
+        .light:nth-child(7) { background: #ff8800; animation-delay: 0.3s; }
+        .light:nth-child(8) { background: #ff0088; animation-delay: 0.5s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            animation: slideIn 0.8s ease-out;
+            margin-top: 80px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #c41e3a;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); }
+            50% { text-shadow: 2px 2px 20px rgba(196, 30, 58, 0.8), 0 0 30px rgba(255, 215, 0, 0.6); }
+        }
+
+        .subtitle {
+            color: #2d5016;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .qr-container:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .qr-container::before {
+            content: '✨';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            font-size: 2em;
+            animation: spin 3s linear infinite;
+        }
+
+        .qr-container::after {
+            content: '✨';
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            font-size: 2em;
+            animation: spin 3s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .qr-placeholder {
+            width: 250px;
+            height: 250px;
+            background: #f0f0f0;
+            border: 3px dashed #c41e3a;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9em;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .qr-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        }
+
+        .message {
+            color: #333;
+            font-size: 1.1em;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .music-control {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(196, 30, 58, 0.1);
+            border-radius: 15px;
+        }
+
+        .music-btn {
+            background: #c41e3a;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .music-btn:hover {
+            background: #a01729;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+        }
+
+        .music-btn:active {
+            transform: translateY(0);
+        }
+
+
+
+        /* Snowflakes */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Santa flying across screen */
+        .santa-container {
+            position: fixed;
+            top: 20%;
+            left: -200px;
+            z-index: 50;
+            animation: flySanta 20s linear infinite;
+        }
+
+        @keyframes flySanta {
+            0% { left: -200px; }
+            100% { left: 110%; }
+        }
+
+        .santa {
+            font-size: 3em;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Fireworks */
+        .firework {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Gift boxes floating */
+        .gift-float {
+            position: fixed;
+            font-size: 2em;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            75% { transform: translateY(-10px) rotate(-5deg); }
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 3em;
+            opacity: 0.3;
+        }
+
+        .dec1 { top: 10px; left: 10px; animation: pulse 2s infinite; }
+        .dec2 { top: 10px; right: 10px; animation: pulse 2s infinite 0.5s; }
+        .dec3 { bottom: 10px; left: 10px; animation: pulse 2s infinite 1s; }
+        .dec4 { bottom: 10px; right: 10px; animation: pulse 2s infinite 1.5s; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        /* Jingle Bell Button */
+        .bell-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 3em;
+            background: #ffd700;
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .bell-button:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        .bell-button:active {
+            animation: ring 0.5s ease;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Christmas Lights -->
+    <div class="lights-container">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+    </div>
+
+    <!-- Flying Santa -->
+    <div class="santa-container">
+        <div class="santa">🎅🦌</div>
+    </div>
+
+    <!-- Jingle Bell Button -->
+    <button class="bell-button" onclick="playBell()" title="Ring the bell!">🔔</button>
+
+    <div class="container">
+        <div class="decoration dec1">🎄</div>
+        <div class="decoration dec2">⭐</div>
+        <div class="decoration dec3">🎁</div>
+        <div class="decoration dec4">🔔</div>
+
+        <h1>🎅 Merry Christmas! 🎄</h1>
+        <p class="subtitle">Wishing you joy and blessings!</p>
+
+        <div class="qr-container">
+            <div class="qr-placeholder" id="qrCode">
+                <img src="qr.jpg" alt="GCash QR">
+            </div>
+        </div>
+
+        <p class="message">
+            ✨ Scan to send your Christmas gift! ✨<br>
+            Your generosity brings holiday cheer! 🎅🎁
+        </p>
+
+        <div class="music-control">
+            <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Christmas Music</button>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Bell Sound -->
+    <audio id="bellSound" src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYmNkZWZmZmVkY2JhYWBfXl1dXV5fYGFg4eFiYuNj5GTlZeZmpubnJuamZiXlZSSkI6Mi4mHhYOBf3" preload="auto"></audio>
+
+    <script>
+        // Music control
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.textContent = '🎵 Play Christmas Music';
+                isPlaying = false;
+            } else {
+                music.play();
+                musicBtn.textContent = '⏸️ Pause Music';
+                isPlaying = true;
+            }
+        }
+
+        // Bell sound
+        function playBell() {
+            const bell = document.getElementById('bellSound');
+            bell.currentTime = 0;
+            bell.play();
+            createFirework();
+        }
+
+        // Create snowflakes
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = ['❄️', '❅', '❆'][Math.floor(Math.random() * 3)];
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 5 + 's';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 1.5 + 0.5 + 'em';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 8000);
+        }
+
+        // Create Christmas ornaments falling
+        function createOrnament() {
+            const ornament = document.createElement('div');
+            ornament.classList.add('snowflake');
+            ornament.innerHTML = ['🎁', '🔔', '⭐', '🎀', '🕯️', '🍬'][Math.floor(Math.random() * 6)];
+            ornament.style.left = Math.random() * 100 + 'vw';
+            ornament.style.animationDuration = Math.random() * 4 + 6 + 's';
+            ornament.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(ornament);
+
+            setTimeout(() => {
+                ornament.remove();
+            }, 10000);
+        }
+
+        // Floating gift boxes
+        function createFloatingGift() {
+            const gift = document.createElement('div');
+            gift.classList.add('gift-float');
+            gift.innerHTML = '🎁';
+            gift.style.left = Math.random() * 90 + '%';
+            gift.style.top = Math.random() * 80 + '%';
+            gift.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(gift);
+
+            setTimeout(() => {
+                gift.remove();
+            }, 6000);
+        }
+
+        // Create fireworks
+        function createFirework() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffd700'];
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight * 0.5;
+
+            for (let i = 0; i < 30; i++) {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.width = '5px';
+                firework.style.height = '5px';
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 50 + Math.random() * 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                firework.style.animation = 'explode 1s ease-out forwards';
+                firework.style.transform = `translate(${tx}px, ${ty}px)`;
+                
+                document.body.appendChild(firework);
+
+                setTimeout(() => {
+                    firework.remove();
+                }, 1000);
+            }
+        }
+
+        // Generate snowflakes, ornaments, and gifts
+        setInterval(createSnowflake, 200);
+        setInterval(createOrnament, 1500);
+        setInterval(createFloatingGift, 3000);
+
+        // Random fireworks
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                createFirework();
+            }
+        }, 3000);
+
+        // Add some initial decorations
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createSnowflake, i * 100);
+        }
+
+        for (let i = 0; i < 3; i++) {
+            setTimeout(createFloatingGift, i * 1000);
+        }
+    </script>
+</body>
+</html>
